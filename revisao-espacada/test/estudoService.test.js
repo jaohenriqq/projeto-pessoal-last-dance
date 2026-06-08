@@ -1,7 +1,7 @@
 
 
 const db = require("../database/estudoDatabase");
-const service = require("../services/estudoService");
+const service = require("../services/estudosServices");
 const controller = require("../controllers/estudoController");
  
 // Limpa o banco antes de cada teste para garantir isolamento

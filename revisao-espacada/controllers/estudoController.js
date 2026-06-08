@@ -1,5 +1,5 @@
 // Controller: formata as respostas para quem usa o sistema
-const service = require("../services/estudoService");
+const service = require("../services/estudosServices");
 
 function cadastrar(nome, descricao, dataEstudo) {
   const resultado = service.cadastrarMateria(nome, descricao, dataEstudo);

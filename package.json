@@ -1,0 +1,24 @@
+{
+  "name": "projeto-pessoal-last-dance",
+  "version": "1.0.0",
+  "description": "Projeto pessoal desenvolvido com **lógica de programação pura** (sem bibliotecas externas), **testes automatizados com Jest** e **pipeline de CI/CD com GitHub Actions**.",
+  "main": "index.js",
+  "scripts": {
+    "test": "jest"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jaohenriqq/projeto-pessoal-last-dance.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/jaohenriqq/projeto-pessoal-last-dance/issues"
+  },
+  "homepage": "https://github.com/jaohenriqq/projeto-pessoal-last-dance#readme",
+  "devDependencies": {
+    "jest": "^30.4.2"
+  }
+}
