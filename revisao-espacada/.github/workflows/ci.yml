@@ -1,0 +1,71 @@
+name: CI/CD - Revisão Espaçada
+ 
+on:
+  push:
+    branches:
+      - main
+      - develop
+  pull_request:
+    branches:
+      - main
+ 
+env:
+  NODE_VERSION: "20"
+  PROJECT_NAME: "revisao-espacada"
+ 
+jobs:
+  # ──────────────────────────────────────────
+  # JOB 1: Roda os testes automatizados
+  # ──────────────────────────────────────────
+  test:
+    name: 🧪 Testes Automatizados
+    runs-on: ubuntu-latest
+ 
+    steps:
+      - name: 📥 Checkout do código
+        uses: actions/checkout@v4
+ 
+      - name: ⚙️ Configurar Node.js ${{ env.NODE_VERSION }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: "npm"
+ 
+      - name: 📦 Instalar dependências
+        run: npm install
+ 
+      - name: ✅ Rodar testes Jest
+        run: npm test
+ 
+  # ──────────────────────────────────────────
+  # JOB 2: Roda o build (só se os testes passarem)
+  # ──────────────────────────────────────────
+  build:
+    name: 🏗️ Build do Projeto
+    runs-on: ubuntu-latest
+    needs: test  # Só executa se o JOB test passar
+ 
+    steps:
+      - name: 📥 Checkout do código
+        uses: actions/checkout@v4
+ 
+      - name: ⚙️ Configurar Node.js ${{ env.NODE_VERSION }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: "npm"
+ 
+      - name: 📦 Instalar dependências
+        run: npm install
+ 
+      - name: 🔍 Verificar estrutura de arquivos
+        run: |
+          echo "Verificando arquivos obrigatórios do projeto ${{ env.PROJECT_NAME }}..."
+          test -f database/estudoDatabase.js  && echo "✅ database/estudoDatabase.js"  || exit 1
+          test -f services/estudoService.js   && echo "✅ services/estudoService.js"   || exit 1
+          test -f controllers/estudoController.js && echo "✅ controllers/estudoController.js" || exit 1
+          test -f test/estudoService.test.js  && echo "✅ test/estudoService.test.js"  || exit 1
+ 
+      - name: 🚀 Simular empacotamento (build)
+        run: npm run build
+ 
